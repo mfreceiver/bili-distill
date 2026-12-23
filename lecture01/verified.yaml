@@ -1,0 +1,51 @@
+schema_version: 1
+bundle_id: bundle.gse-lecture01
+book:
+  title: 生成式软件工程第一讲《欢迎来到未来》选段
+  author: 蒋炎岩
+  source_pack: lecture01
+  baseline_tag: gse-2026-01
+entry:
+  name: gse-lecture01
+  description: 当用户需要评审一个已能演示的生成程序，判断它是否符合真实需求、能否适应变化时使用。适用于南京大学生成式软件工程第一讲选段。
+  core_principles:
+    - 先确定改变输入后哪些结果应变，改变表现形式后哪些含义应保持。
+    - 分别验证需求、计算规则和目标表示。
+  out_of_scope: [模型排名, 完整课程问答]
+  stop_conditions: [缺少预期行为时先澄清，不能凭演示断言正确]
+router_entry:
+  name: gse-lecture01
+  description: 评审能运行的生成程序，识别需求遗漏、实现错误与维护风险。
+promotion_budget: 8
+capabilities:
+- capability_id: cap.gse.change-review
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: change-review
+  title: 用变化检验生成程序
+  importance: high
+  importance_rationale: 连接第一讲的 Excel 失败案例与意图、规格、实现三个空间。
+  one_liner: 用输入变化检查依赖，用布局变化检查耦合，定位应修改的层次。
+  intents: [评审 AI 生成的程序, 判断是否值得引入中间表示]
+  keywords: [验收, 硬编码, 可维护性, 中间表示]
+  also_read: []
+  card: cards/change-review.md
+  frontmatter:
+    description: 当样例通过但需要验证输入依赖或评估修改成本时使用。给出三项有预期结果的变更实验，定位失败层次。没有可变需求时不强推抽象。
+    tags: [testing, design]
+  source_evidence:
+  - source_id: BV1pb8o6yE8f
+    location: P1 01:17:26–01:27:19
+  promotion:
+    destination: router
+    gate:
+      independent_intent: true
+      independent_contract: true
+      independent_run: true
+      independent_reuse: false
+      independent_eval: false
+    notes: 仅有一讲的迁移样例，暂随课程入口提供。

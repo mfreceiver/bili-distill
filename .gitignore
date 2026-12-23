@@ -3,3 +3,6 @@ work/
 __pycache__/
 .env*
 *cookies*
+
+lecture01/runs/
+lecture01/snapshots/
