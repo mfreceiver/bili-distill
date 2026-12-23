@@ -41,7 +41,7 @@
 
 [意图、规格、实现](https://www.bilibili.com/video/BV1pb8o6yE8f/?t=5120)也适用于这篇笔记。假设你下周重新抽帧，仍想从旧笔记找到同一句话。规格如果只写“每条事件有唯一编号”，脚本可以完全达标，旧引用却依然失效。
 
-用第一讲视频和合成字幕[实际跑了四次](check_pilot.py)，每次只处理 45:00–45:03。以下为本项目实验，非课堂数据。
+用第一讲视频和合成字幕[实际跑了四次](../../../scripts/check_pilot.py)，每次只处理 45:00–45:03。以下为本项目实验，非课堂数据。
 
 | 每次改变一项 | 预期 | 实测 |
 |---|---|---|
@@ -55,6 +55,6 @@
 
 ---
 
-[可执行评审卡](lecture01/cards/change-review.md) · [另一篇选读：AI 辅助深读与试卷统分](READING.md) · [复现实验](README.md#复现选段蒸馏)
+[可执行评审卡](lecture01/cards/change-review.md) · [另一篇选读：AI 辅助深读与试卷统分](READING.md) · [复现实验](../../../workflow/README.md#复现选段蒸馏)
 
 本篇聚焦第一讲 1:17–1:27。依据南京大学蒋炎岩[原课](https://jyywiki.cn/GSE/2026/lect1.md)及 [NinZeige 社区校对稿](https://github.com/NinZeige/NJU-2026-GSE-Captions/tree/44f2a0f5ce79)，复看了 1:22:09、1:23:10、1:25:20 的投屏。字符替换、姓名拼接、打印条件与本项目实验为作者补充。按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 分享。

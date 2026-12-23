@@ -15,17 +15,18 @@ print(f"""# 南京大学 · 蒋炎岩《生成式软件工程》2026 秋
 
 按视频标题中的讲次匹配官网资料。社区版来自 NinZeige，快照中仅第 1 讲标为人工校对，缺项表示该版本未收录。讲义和视频标题可能不同。
 
-讲次 | 原视频 | 官网 | 社区整理
----|---|---|---""")
+讲次 | 时长（秒） | 原视频 | 官网 | 社区整理
+---|---|---|---|---""")
 extra = []
 seen = set()
 for section in data['ugc_season']['sections']:
     for ep in section['episodes']:
         title = ep['title']
         url = 'https://www.bilibili.com/video/' + ep['bvid'] + '/'
+        duration = ep['arc']['duration']
         match = re.search(r'\[(\d+)-Raw/', title)
         if not match:
-            extra.append(f"[{title.split(' [')[0]}]({url})")
+            extra.append(f"ai | {duration} | [{title.split(' [')[0]}]({url})")
             continue
         n = int(match[1])
         if n in seen:
@@ -36,5 +37,5 @@ for section in data['ugc_season']['sections']:
         if lab:
             links += f' · [Lab {lab}]({base}lab{lab}.md)'
         cap = f'[整理稿]({repo}/blob/{rev}/release/{names[n]}/README.md)' if n in names else '—'
-        print(f"{n:02} | [{title[:match.start()].strip()}]({url}) | {links} | {cap}")
-print('\n其他条目单列，避免影响讲次编号。\n\n' + '\n'.join(extra))
+        print(f"{n:02} | {duration} | [{title[:match.start()].strip()}]({url}) | {links} | {cap}")
+print('\n附录单列，避免影响讲次编号。\n\n编号 | 时长（秒） | 原视频\n---|---|---\n' + '\n'.join(extra))

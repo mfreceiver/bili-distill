@@ -4,5 +4,5 @@ __pycache__/
 .env*
 *cookies*
 
-lecture01/runs/
-lecture01/snapshots/
+outputs/gse2026/01/lecture01/runs/
+outputs/gse2026/01/lecture01/snapshots/

@@ -14,7 +14,7 @@ def sample(folder, second, step, count=1):
     block = f'00:45:0{second},300 --> 00:45:02,900\n测试\n'
     subtitle.write_text('\n'.join(f'{i+1}\n{block}' for i in range(count)), encoding='utf-8')
     result = subprocess.check_output([
-        sys.executable, ROOT / 'distill.py', ROOT / 'work/lecture.mp4', BVID,
+        sys.executable, ROOT / 'distill.py', ROOT.parent / 'work/lecture.mp4', BVID,
         '--start', '2700', '--end', '2703', '--step', str(step), '--srt', subtitle
     ], cwd=folder, text=True)
     events = json.loads((folder / result.strip()).with_name('events.json').read_text())
