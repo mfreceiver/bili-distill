@@ -1,6 +1,7 @@
 """Audit local GSE transcripts against the course manifest and build a reading index."""
 import argparse
 import subprocess
+from html import escape
 from pathlib import Path
 from shutil import copyfile
 
@@ -73,11 +74,11 @@ def main():
             rows = list(captions(full / 'transcript.srt'))
             text = (full / 'README.md').read_text()
             body = text.partition('## 正文\n')[2]
-            links = [line.split(') ', 1)[0] for line in body.splitlines() if line.startswith('[')]
-            expected = [f'[{stamp(round(a*1000))}](https://www.bilibili.com/video/{bv}/?p=1&t={int(a)}'
-                        for a, _, _ in rows]
-            if links != expected:
-                raise ValueError(f'{key}: check Markdown source and cue count')
+            source = f'[原片](https://www.bilibili.com/video/{bv}/?p=1)'
+            lines = [line for line in body.splitlines() if line and not line.startswith('### ')]
+            expected = [f'{stamp(round(a*1000))}　{escape(t)}' for a, _, t in rows]
+            if source not in text or lines != expected:
+                raise ValueError(f'{key}: check Markdown source, timestamps and text against SRT')
             cursor = gaps = 0
             previous = -1
             for a, b, _ in rows:
