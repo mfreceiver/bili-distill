@@ -1,6 +1,6 @@
 # 03 · 软件仓库管理｜全讲索引
 
-[精读](README.md) · [能力卡](card.md) · [原片](https://www.bilibili.com/video/BV1kybV6DE47/) · [讲义](https://jyywiki.cn/GSE/2026/lect3.md) · [幻灯片](https://jyywiki.cn/GSE/2026/slides3.html)
+[分段通读](guide.md) · [精读](README.md) · [能力卡](card.md) · [原片](https://www.bilibili.com/video/BV1kybV6DE47/) · [讲义](https://jyywiki.cn/GSE/2026/lect3.md) · [幻灯片](https://jyywiki.cn/GSE/2026/slides3.html)
 
 依据蒋炎岩主讲的南京大学《生成式软件工程》（2026）和 NinZeige 等整理的 [社区口述稿](https://github.com/NinZeige/NJU-2026-GSE-Captions/blob/44f2a0f5ce79/release/03-%E8%BD%AF%E4%BB%B6%E4%BB%93%E5%BA%93%E7%AE%A1%E7%90%86/README.md)（未标注人工校对，术语以讲义为准）重编。[校对记录](https://github.com/NinZeige/NJU-2026-GSE-Captions/blob/44f2a0f5ce79/tasks/03-%E8%BD%AF%E4%BB%B6%E4%BB%93%E5%BA%93%E7%AE%A1%E7%90%86/work/proofread.toml)提供句级时间，向下取整到秒用于回看。时间指向段内线索，末段含后续收束。页码按官网幻灯片数据从 1 起计，供对读，未逐帧确认投屏同步。
 

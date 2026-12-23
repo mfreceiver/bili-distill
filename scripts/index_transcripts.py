@@ -1,5 +1,7 @@
 """Audit local GSE transcripts against the course manifest and build a reading index."""
 import argparse
+from bisect import bisect_left
+import re
 import subprocess
 from html import escape
 from pathlib import Path
@@ -7,10 +9,48 @@ from shutil import copyfile
 
 from distill import captions
 from transcript import stamp
-from validate import COURSE, INDEX, ROOT
+from validate import COURSE, INDEX, ROOT, LINK
 
 BASE = ROOT / 'transcripts'
 REV = '44f2a0f5ce79'
+
+
+def relocate(section, key):
+    """Retain the guide's relative links when copying it to a local comparison."""
+    def rewrite(match):
+        label, url = match.groups()
+        if url.startswith(('https://', 'http://', '#')):
+            return match[0]
+        return f'[{label}](../../outputs/gse2026/{key}/{url})'
+    return LINK.sub(rewrite, section)
+
+
+def compare_speech(folder, key, bv, rows):
+    """Partition the unabridged ASR by the guide's approximate playback cues."""
+    guide = (COURSE / key / 'guide.md').read_text()
+    sections = guide.split('\n## ')[1:]
+    marks = []
+    for section in sections:
+        point = re.search(rf'/video/{bv}/\?(?:p=1&)?t=(\d+)', section)
+        if not point:
+            raise ValueError(f'{key}: missing playback point in {section[:30]}')
+        marks.append(int(point[1]))
+    if not marks or marks != sorted(set(marks)):
+        raise ValueError(f'{key}: check guide section order')
+    starts = [a for a, _, _ in rows]
+    cuts = [0] + [bisect_left(starts, t) for t in marks[1:]] + [len(rows)]
+    if any(a == b for a, b in zip(cuts, cuts[1:])):
+        raise ValueError(f'{key}: empty transcript section, check timing or missing speech')
+    lines = [guide.splitlines()[0] + ' · 逐字对读',
+             f'[原通读](../../outputs/gse2026/{key}/guide.md) · [纯时间戳稿](full/README.md)',
+             '按每节首个回看点近似分段，开头并入第一节。跨界句按开始时间归入前节。'
+             '讲解可能在回看点之前开始，请同时看相邻段。机器转写未经逐句核听。']
+    for section, a, b in zip(sections, cuts, cuts[1:]):
+        lines.append('## ' + relocate(section.strip(), key))
+        lines.append(f'<details><summary>展开本段机器稿（{b-a} 条）</summary>')
+        lines.extend(f'{stamp(round(t*1000))}　{escape(text)}' for t, _, text in rows[a:b])
+        lines.append('</details>')
+    (folder / 'aligned.md').write_text('\n\n'.join(lines) + '\n')
 
 
 def lecture_one(folder):
@@ -27,7 +67,7 @@ def lecture_one(folder):
              '[来源与许可](../README.md)']
     for section, a, b in zip(parts, starts, starts[1:]):
         section = section.split('\n---')[0].strip()
-        section = section.replace('](PILOT.md)', '](../../outputs/gse2026/01/PILOT.md)')
+        section = relocate(section, '01')
         lines.extend(['## ' + section, f'### 社区整理稿 · 第 {a + 1}–{b} 段'])
         lines.extend(paragraphs[a:b])
     (folder / 'compare.md').write_text('\n\n'.join(lines) + '\n')
@@ -88,6 +128,8 @@ def main():
                 gaps += round(a*1000) - round(cursor*1000) >= 30000
                 cursor = max(cursor, b)
             gaps += int(duration) - cursor >= 30
+            compare_speech(folder, key, bv, rows)
+            other = (other + ' · ' if other != '—' else '') + f'[逐字对读]({folder.name}/aligned.md)'
             total += len(rows)
             span = f'{stamp(round(rows[0][0]*1000))[:8]}–{stamp(round(cursor*1000))[:8]}'
             info = (f'[阅读]({folder.name}/full/README.md) · [SRT]({folder.name}/full/transcript.srt)'

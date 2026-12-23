@@ -1,6 +1,6 @@
 # 08 · Agent-native 开发｜换一个执行者，项目还能继续吗？｜证据索引
 
-[精读](README.md) · [能力卡](card.md) · [原片](https://www.bilibili.com/video/BV11LWw6VEHW/) · [蒋炎岩讲义](https://jyywiki.cn/GSE/2026/lect8.md) · [幻灯片](https://jyywiki.cn/GSE/2026/slides8.html)
+[分段通读](guide.md) · [精读](README.md) · [能力卡](card.md) · [原片](https://www.bilibili.com/video/BV11LWw6VEHW/) · [蒋炎岩讲义](https://jyywiki.cn/GSE/2026/lect8.md) · [幻灯片](https://jyywiki.cn/GSE/2026/slides8.html)
 
 依据 NinZeige [全讲整理稿](https://github.com/NinZeige/NJU-2026-GSE-Captions/blob/44f2a0f5ce79/release/08-Agent-Native%E5%BC%80%E5%8F%91/README.md) 与[校订记录](https://github.com/NinZeige/NJU-2026-GSE-Captions/blob/44f2a0f5ce79/tasks/08-Agent%20Native%20%E5%BC%80%E5%8F%91/work/proofread.toml)。本讲未标为人工校对。时间取校订片段的起点，向下取整到秒，供定位相邻讨论，非章节边界。文末“原片抽看”记录实际核对的画面，其他段落据口述和讲义改写。沿用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。
 

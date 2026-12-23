@@ -1,6 +1,6 @@
 # 16 · 实现可以重写，什么必须留下？ · 证据时间轴
 
-[原片](https://www.bilibili.com/video/BV1MokZzBEmx/) · [官方讲义](https://jyywiki.cn/GSE/2026/lect16.md) · [幻灯片](https://jyywiki.cn/GSE/2026/slides16.html) · [精读](README.md) · [能力卡](card.md)
+[分段通读](guide.md) · [原片](https://www.bilibili.com/video/BV1MokZzBEmx/) · [官方讲义](https://jyywiki.cn/GSE/2026/lect16.md) · [幻灯片](https://jyywiki.cn/GSE/2026/slides16.html) · [精读](README.md) · [能力卡](card.md)
 
 口述按全片机器转写定位，并参照官方讲义校正术语。 全片 5835 秒。下列为机器转写的近似回看点，画面说明来自原片抽查。
 

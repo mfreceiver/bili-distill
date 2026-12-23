@@ -19,13 +19,25 @@ def main():
     total = 0
     for key, duration, bvid in rows:
         points = set()
-        names = ['README.md', 'card.md', 'timeline.md']
-        if key == '01':
-            names.append('guide.md')
+        names = ['README.md', 'card.md', 'timeline.md', 'guide.md']
         for name in names:
             path = COURSE / key / name
+            if not path.exists():
+                errors.append(f'Missing file {path}')
+                continue
             if not path.read_text().strip():
                 errors.append(f'Empty file {path}')
+            if name == 'guide.md':
+                sections = path.read_text().split('\n## ')[1:]
+                if not sections:
+                    errors.append(f'{key}: no guide sections')
+                previous = -1
+                for section in sections:
+                    mark = re.search(rf'/video/{bvid}/\?(?:p=1&)?t=(\d+)', section)
+                    if not mark or int(mark[1]) <= previous:
+                        errors.append(f'{key}: check playback point for {section[:30]}')
+                    else:
+                        previous = int(mark[1])
             for label, url in LINK.findall(path.read_text()):
                 video = VIDEO.match(url)
                 if not video:

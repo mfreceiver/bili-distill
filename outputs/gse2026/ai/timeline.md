@@ -1,6 +1,6 @@
 # 附录 · 古法编程死了以后，谁来练习判断？ · 证据时间轴
 
-[原片](https://www.bilibili.com/video/BV1CnULz9Euk/) · [精读](README.md) · [能力卡](card.md)
+[按顺序通读](guide.md) · [原片](https://www.bilibili.com/video/BV1CnULz9Euk/) · [精读](README.md) · [能力卡](card.md)
 
 独立 AI 总结，叙述观点不作为讲者原话。 全片 1032 秒。下列为机器转写的近似回看点，画面说明来自原片抽查。
 

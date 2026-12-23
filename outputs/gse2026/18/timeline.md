@@ -1,6 +1,6 @@
 # 18 · 怎样知道上一次的经验真的有用？ · 证据时间轴
 
-[原片](https://www.bilibili.com/video/BV11cUrzYE6S/) · [官方讲义](https://jyywiki.cn/GSE/2026/lect18.md) · [幻灯片](https://jyywiki.cn/GSE/2026/slides18.html) · [精读](README.md) · [能力卡](card.md)
+[按顺序通读](guide.md) · [原片](https://www.bilibili.com/video/BV11cUrzYE6S/) · [官方讲义](https://jyywiki.cn/GSE/2026/lect18.md) · [幻灯片](https://jyywiki.cn/GSE/2026/slides18.html) · [精读](README.md) · [能力卡](card.md)
 
 口述按全片机器转写定位，并参照官方讲义校正术语。 全片 4026 秒。下列为机器转写的近似回看点，画面说明来自原片抽查。
 

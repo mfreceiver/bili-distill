@@ -1,6 +1,6 @@
 # 09 · DeepSeek Harness（1）｜插件之间究竟该约定什么？｜证据索引
 
-[精读](README.md) · [能力卡](card.md) · [原片](https://www.bilibili.com/video/BV144nc6KEA4/) · [蒋炎岩讲义](https://jyywiki.cn/GSE/2026/lect9.md) · [幻灯片](https://jyywiki.cn/GSE/2026/slides9.html)
+[分段通读](guide.md) · [精读](README.md) · [能力卡](card.md) · [原片](https://www.bilibili.com/video/BV144nc6KEA4/) · [蒋炎岩讲义](https://jyywiki.cn/GSE/2026/lect9.md) · [幻灯片](https://jyywiki.cn/GSE/2026/slides9.html)
 
 依据 NinZeige [全讲整理稿](https://github.com/NinZeige/NJU-2026-GSE-Captions/blob/44f2a0f5ce79/release/09-DeepSeek-Harness/README.md) 与[校订记录](https://github.com/NinZeige/NJU-2026-GSE-Captions/blob/44f2a0f5ce79/tasks/09-DeepSeek-Harness/work/proofread.toml)。本讲未标为人工校对。时间取校订片段的起点，向下取整到秒，供定位相邻讨论，非章节边界。文末“原片抽看”记录实际核对的画面，其他段落据口述和讲义改写。沿用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。
 

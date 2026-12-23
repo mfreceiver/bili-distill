@@ -1,6 +1,6 @@
 # 15 · 开源软件生态 · 证据索引
 
-[精读](README.md) · [能力卡](card.md) · [蒋炎岩原课](https://www.bilibili.com/video/BV1RA1YzEE9f/) · [讲义](https://jyywiki.cn/GSE/2026/lect15.md) · [课件](https://jyywiki.cn/GSE/2026/slides15.html)
+[分段通读](guide.md) · [精读](README.md) · [能力卡](card.md) · [蒋炎岩原课](https://www.bilibili.com/video/BV1RA1YzEE9f/) · [讲义](https://jyywiki.cn/GSE/2026/lect15.md) · [课件](https://jyywiki.cn/GSE/2026/slides15.html)
 
 按 NinZeige [社区整理稿](https://github.com/NinZeige/NJU-2026-GSE-Captions/blob/44f2a0f5ce79/release/15-%E5%BC%80%E6%BA%90%E8%BD%AF%E4%BB%B6%E7%94%9F%E6%80%81/README.md) 的口述顺序分段。回看点取自[字幕校对记录](https://github.com/NinZeige/NJU-2026-GSE-Captions/blob/44f2a0f5ce79/tasks/15-%E5%BC%80%E6%BA%90%E8%BD%AF%E4%BB%B6%E7%94%9F%E6%80%81/work/proofread.toml)，秒数向下取整，定位段内话题，起止边界可能有偏差。该讲未标为人工校对。页码按官网课件从 1 起计，供对照，不代表现场同步翻页。以下为改写，沿用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。
 
