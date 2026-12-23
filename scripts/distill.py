@@ -4,6 +4,9 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
+
+from transcript import archive
 
 
 def run(*args):
@@ -16,11 +19,16 @@ def seconds(stamp):
 
 
 def captions(path):
-    for block in re.split(r'\n\s*\n', path.read_text(encoding='utf-8-sig').strip()):
+    content = path.read_text(encoding='utf-8-sig').strip()
+    if not content:
+        raise ValueError('Empty SRT')
+    for block in re.split(r'\n\s*\n', content):
         lines = block.splitlines()
         if lines[0].isdigit():
             lines.pop(0)
         a, b = lines[0].split(' --> ')
+        if not lines[1:] or not 0 <= seconds(a) < seconds(b):
+            raise ValueError(f'Invalid SRT cue: {lines[0]}')
         yield seconds(a), seconds(b), ' '.join(lines[1:])
 
 
@@ -34,6 +42,7 @@ def main():
     p.add_argument('--step', type=int, default=15)
     p.add_argument('--srt', type=Path, help='full video subtitles')
     p.add_argument('--model', default='base')
+    p.add_argument('--transcript-only', action='store_true', help='skip frames, accepts audio-only input')
     args = p.parse_args()
     duration = float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration',
                          '-of', 'csv=p=0', args.video))
@@ -68,6 +77,11 @@ def main():
     for a, b, text in rows:
         if a < end and b > start and text:
             events.append(dict(start=max(start, a), end=min(end, b), source=source, text=text))
+    path = archive(args.bvid, args.page, start, end, duration, source, events)
+    if args.transcript_only:
+        print(path)
+        return
+    print(f'Transcript: {path}', file=sys.stderr)
     for t in range(start, int(end+0.999999), args.step):
         frame = out / f'{t}.jpg'
         run('ffmpeg', '-v', 'error', '-y', '-ss', str(t), '-i', args.video,

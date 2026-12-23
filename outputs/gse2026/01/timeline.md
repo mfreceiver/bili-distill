@@ -1,6 +1,6 @@
 # 01 · 欢迎来到未来｜全讲索引
 
-[精读](README.md) · [能力卡](card.md) · [原片](https://www.bilibili.com/video/BV1pb8o6yE8f/) · [讲义](https://jyywiki.cn/GSE/2026/lect1.md) · [幻灯片](https://jyywiki.cn/GSE/2026/slides1.html)
+[分段通读](guide.md) · [专题精读](README.md) · [能力卡](card.md) · [原片](https://www.bilibili.com/video/BV1pb8o6yE8f/) · [讲义](https://jyywiki.cn/GSE/2026/lect1.md) · [幻灯片](https://jyywiki.cn/GSE/2026/slides1.html)
 
 依据蒋炎岩主讲的南京大学《生成式软件工程》（2026）和 NinZeige 等整理的 [社区口述稿](https://github.com/NinZeige/NJU-2026-GSE-Captions/blob/44f2a0f5ce79/release/01-%E6%AC%A2%E8%BF%8E%E6%9D%A5%E5%88%B0%E6%9C%AA%E6%9D%A5/README.md)（已标注人工校对）重编。[校对记录](https://github.com/NinZeige/NJU-2026-GSE-Captions/blob/44f2a0f5ce79/tasks/01-%E6%AC%A2%E8%BF%8E%E6%9D%A5%E5%88%B0%E6%9C%AA%E6%9D%A5/work/proofread.toml)提供句级时间，向下取整到秒用于回看。时间指向段内线索，末段含后续收束。页码按官网幻灯片数据从 1 起计，供对读，未逐帧确认投屏同步。
 

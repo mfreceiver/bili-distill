@@ -19,7 +19,10 @@ def main():
     total = 0
     for key, duration, bvid in rows:
         points = set()
-        for name in ('README.md', 'card.md', 'timeline.md'):
+        names = ['README.md', 'card.md', 'timeline.md']
+        if key == '01':
+            names.append('guide.md')
+        for name in names:
             path = COURSE / key / name
             if not path.read_text().strip():
                 errors.append(f'Empty file {path}')
