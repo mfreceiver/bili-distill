@@ -9,3 +9,7 @@ outputs/gse2026/01/lecture01/snapshots/
 
 # Local transcripts survive media cleanup
 /transcripts/
+
+# Private narration drafts and audio exports
+/manuscripts/
+/audiobooks/
